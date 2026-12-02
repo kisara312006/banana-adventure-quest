@@ -1,5 +1,4 @@
-// Banana API service - the ONLY file that talks to the external puzzle API.
-// Docs: https://marcconrad.com/uob/banana/doc.php
+
 
 const API_URL = 'https://marcconrad.com/uob/banana/api.php';
 const TIMEOUT_MS = 10000;
@@ -28,7 +27,6 @@ export async function fetchPuzzle() {
   }
 }
 
-// The API supplies the correct digit, so answers are checked here in the browser.
 export function checkAnswer(puzzle, input) {
   const text = String(input).trim();
   return text !== '' && Number(text) === puzzle.solution;

@@ -1,6 +1,4 @@
-// Final level: memory match. stage.pairs = 8 gives 16 cards.
-// stage.loseLife = true -> a wrong pair costs a life; otherwise it costs time.
-// Hint = every card is shown face-up for 2 seconds.
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 const FRUITS = ['🍎', '🍌', '🍊', '🍇', '🍓', '🍍', '🥝', '🍉'];
@@ -20,11 +18,10 @@ export default function FruitMemoryGame({ stage, locked, hintTick, onCorrect, on
   const later = (fn, ms) => { timeouts.current.push(setTimeout(fn, ms)); };
   useEffect(() => () => timeouts.current.forEach(clearTimeout), []);
 
-  // Event: hint earned -> show ALL cards for 2 seconds.
   useEffect(() => {
     if (hintTick === 0) return;
     setReveal(true);
-later(() => setReveal(false), (stage.revealSeconds ?? 2) * 1000);    // eslint-disable-next-line react-hooks/exhaustive-deps
+later(() => setReveal(false), (stage.revealSeconds ?? 2) * 1000);   
   }, [hintTick]);
 
   const flip = (card) => {

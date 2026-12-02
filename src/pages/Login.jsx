@@ -10,11 +10,10 @@ export default function Login() {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [notice] = useState(peekNotice);   // e.g. "signed out after being inactive"
+  const [notice] = useState(peekNotice);   
   const navigate = useNavigate();
   useEffect(() => { clearNotice(); }, []);
 
-  // Event: Login button click / Enter key.
   const submit = async () => {
     if (busy) return;
     setError('');
@@ -24,7 +23,6 @@ export default function Login() {
     catch (e) { setError(friendlyAuthError(e)); setBusy(false); }
   };
 
-  // Event: "Continue with Google" button click.
   const google = async () => {
     if (busy) return;
     setError(''); setBusy(true);
