@@ -1,6 +1,4 @@
-// Countdown timer. Counts down only while `running` is true (pause = running false).
-// The interval is cleaned up whenever running changes or the component unmounts,
-// so duplicate intervals cannot exist. To restart, remount the component (new key).
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useTimer({ seconds, running, onExpire }) {
